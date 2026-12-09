@@ -1,7 +1,12 @@
 api_endpoint: "https://webui.service/api/v1/incidents"
-loop_interval: 60  # Intervalo en segundos
-insecure_skip_verify: true  # Ignorar la verificación TLS
+loop_interval: 60  # Interval in seconds
+insecure_skip_verify: true  # Ignore TLS verification
 auth_token: "your_auth_token_here"
-redis_hosts: ["rb-manager01"]
+redis_sentinel_addrs:
+  - "redis.service:26380"
+redis_sentinel_master: "mymaster"
+redis_sentinel_password: ""
+redis_hosts: ["redis.service"]
 redis_port: 26379
+redis_db: 0
 redis_password: "securepassword"
